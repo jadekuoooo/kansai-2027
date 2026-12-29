@@ -986,6 +986,26 @@ a.tag.bk:hover { background: var(--lantern); color: var(--on-d); }
 .cred li { padding: 3px 0; }
 
 /* 除夕晚餐四選一、可以複製的日文 */
+.tourpick { margin: 4px 0 28px; }
+.tourpick h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.tours { display: grid; gap: 12px; }
+.tour { border: 1px solid var(--line2); border-radius: 6px; padding: 14px; }
+.tour .t { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.tour .t b { font-size: 18px; }
+.tour .yen { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tour .w { margin: 4px 0 8px; }
+.tour dl { margin: 0; }
+.tour dl div { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+.tour dt { color: var(--ink2); }
+.tour dd { margin: 0; }
+.tour .tgo { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; border-radius: 6px; background: var(--ink); color: var(--panel); font-weight: 700; text-decoration: none; }
+.tour .fine { margin-top: 6px; text-align: center; }
+.tnote { margin-top: 8px; }
+.bk .tours, .bk .tnote { margin-left: 38px; }
+.bk .tours { margin-top: 10px; }
+.bk .tour dl { margin-left: 0; margin-top: 0; }
+.brief .tourpick .tour dl { display: none; }
+@media (max-width: 480px) { .bk .tours, .bk .tnote { margin-left: 0; } }
 .evestep { margin: 4px 0 20px; }
 .evestep h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
 .eve { border: 1px solid var(--line2); border-radius: 6px; overflow: hidden; }
@@ -1141,7 +1161,10 @@ a.tag.bk:hover { background: var(--lantern); color: var(--on-d); }
     parco: 'https://shinsaibashi.parco.jp/',
     vjw: 'https://www.vjw.digital.go.jp/',
     herb: 'https://www.kobeherb.com/infomation/hours_fare/',
-    klook: 'https://www.klook.com/zh-TW/activity/180004-kyoto-miyama-amanohashidate-ine-funaya-day-tour-from-osaka/',
+    tourA: 'https://www.klook.com/zh-TW/activity/100838-winter-limited-miyama-snow-lantern-gallery-one-day-tour/',
+    tourB: 'https://www.klook.com/zh-TW/activity/180004-kyoto-miyama-amanohashidate-ine-funaya-day-tour-from-osaka/',
+    meetA: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('かに道楽 道頓堀東店'),
+    rapitTicket: 'https://www.nankai.co.jp/traffic/digital/rapit.html',
     ito: 'https://itookashi.co.jp/kyoto_itookashi/',
     itoBook: 'https://www.tablecheck.com/shops/kyoto-itookashi/reserve',
     pokecafe: 'https://osaka.pokemon-cafe.jp/',
@@ -1226,8 +1249,8 @@ a.tag.bk:hover { background: var(--lantern); color: var(--on-d); }
       items: [
         { t: '17:50', p: 'kix', ph: 'rapit', st: 'ok', d: 'CI172 桃園第二航廈 14:20 起飛。入境加領行李抓 60–75 分。',
           alts: ['18:45 以前就走出海關，可以改搭 18:55 的直達巴士，約 20:09 到心齋橋日航酒店，每人 ¥1,800。'], links: [['巴士時刻', URL_.kixBus]] },
-        { leg: '約 1 小時', yen: 1670, extra: [500, '計程車'], link: ['查班次', yahoo('関西空港(鉄道)', 'なんば(南海線)', 2, 19, 0, 1)],
-          d: '特急券到車站再買，沒趕上就搭下一班。',
+        { leg: '約 1 小時', yen: 1410, extra: [500, '計程車'], link: ['查班次', yahoo('関西空港(鉄道)', 'なんば(南海線)', 2, 19, 0, 1)],
+          d: '票等落地後再用手機買，一張 ¥1,410。沒趕上就搭下一班。',
           segs: [seg('nankai', '關西機場', '難波（特急 Rapi:t）', { r: ['nankai', '関西空港', '難波'], tm: ['19:05', '19:46'], pf: '2 號月台' }), seg('taxi', '南海難波', '飯店，約 10 分', { w: 'c_nankai' })] },
         { t: '20:15', p: 'hotel', name: '哈頓飯店入住', st: 'plan', d: '四橋站 2 號出口旁，心齋橋站走過來約 5 分。放好行李就出門吃飯。' },
         { leg: '約 4 分', segs: [seg('walk', '飯店', '北堀江', { w: 'w_mori' })] },
@@ -1253,11 +1276,11 @@ a.tag.bk:hover { background: var(--lantern); color: var(--on-d); }
             { t: '08:45', p: 'hotel', name: '從哈頓飯店出發', st: 'plan', plain: 1 },
             { leg: '約 25 分', yen: 190, link: ['查班次', yahoo('心斎橋', '日本橋(大阪府)', 3, 8, 54)], d: '搭計程車約 8 分。',
               segs: [toStation, seg('naga', '心齋橋', '長堀橋', { xy: [[34.67505, 135.5003], [34.6752, 135.5063]], tm: ['08:55', '08:56'], pf: '1 號月台' }), seg('sakai', '長堀橋', '日本橋', { xy: [[34.6752, 135.5063], [34.66715, 135.50663]], tm: ['09:00', '09:01'], pf: '1 號月台' }), seg('walk', '日本橋站', '2 號出口的大國藥妝店')] },
-            { t: '09:20', p: 'meet', name: '集合：日本橋站 2 號出口', st: 'plan', must: 1, bk: 'tour', d: '在大國藥妝店門口找導遊報到，09:30 發車。', links: [['Google 地圖', '@'], ['Klook 頁面', URL_.klook]] },
-            { leg: '約 2 小時 40 分', yen: 13110, est: 1, d: '團費 NT$2,753，用 0.21 換算成日圓。船票、纜車、美山入場、麻糬和紅豆湯都包含，午餐另計。整天跟團巴士，不用自己轉車。', segs: [seg('coach', '日本橋', '伊根', { w: 'c_tour' })] },
-            { t: '12:10', p: 'ine', ph: 'ine', name: '伊根舟屋、遊船', st: 'plan', must: 1, d: '停 1 小時。搭船從海上看船屋，船票含在團費裡。' },
-            { t: '14:00', p: 'amano', ph: 'amano', name: '天橋立、午餐', st: 'plan', cat: 'food', yen: 1500, est: 1, d: '停 1 小時 30 分。先搭纜車上去，彎腰從兩腿中間看天橋立，再吃飯。' },
-            { t: '17:30', p: 'miyama', ph: 'miyama', name: '美山 雪燈廊', st: 'plan', must: 1, d: '停 1 小時 30 分，點燈到 19:00。搗麻糬和紅豆湯含在團費裡。', links: [['Google 地圖', '@'], ['活動官網', URL_.miyama]] },
+            { t: '09:20', p: 'meet', name: '集合，日本橋站附近', st: 'plan', noja: 1, must: 1, bk: 'tour', d: 'A 團在道頓堀的蟹道樂東店，B 團在日本橋站 2 號出口的大國藥妝，走路差約 3 分鐘。09:30 發車。', links: [['A 團集合點', URL_.meetA], ['B 團集合點', '@']] },
+            { leg: '約 2 小時 40 分', yen: 13060, est: 1, d: '團費先用 B 團 NT$2,742 算，換成日圓。選 A 團每人少約 ¥2,300。船票和纜車都包含，午餐另計。整天跟團巴士，不用自己轉車。', segs: [seg('coach', '日本橋', '伊根', { w: 'c_tour' })] },
+            { t: '12:10', p: 'ine', ph: 'ine', name: '伊根舟屋、遊船', st: 'plan', must: 1, d: 'A 團停 40 分，B 團停 1 小時。搭船從海上看船屋，船票含在團費裡。' },
+            { t: '14:00', p: 'amano', ph: 'amano', name: '天橋立、午餐', st: 'plan', cat: 'food', yen: 1500, est: 1, d: 'A 團停 1 小時 50 分，B 團停 1 小時 30 分。先搭纜車上去，彎腰從兩腿中間看天橋立，再吃飯。' },
+            { t: '17:30', p: 'miyama', ph: 'miyama', name: '美山 雪燈廊', st: 'plan', must: 1, d: '停 1 小時 30 分，點燈到 19:00。B 團的團費含搗麻糬和紅豆湯。', links: [['Google 地圖', '@'], ['活動官網', URL_.miyama]] },
             { t: '17:45', p: 'chii', name: '日本舞踊奉納', st: 'plan', d: '17:45–18:05，只有 2/3 有，不用另外付錢。就在村子東邊的神社。' },
             { t: '20:30', p: 'meet', name: '回到日本橋', st: 'plan', plain: 1, d: '在早上集合的地方解散。' },
             { leg: '約 5 分', segs: [seg('walk', '日本橋', '千日前', { w: 'w_kamojin2' })] },
@@ -1486,10 +1509,10 @@ a.tag.bk:hover { background: var(--lantern); color: var(--on-d); }
   const book = [
     { id: 'eve', g: '現在就訂', n: '除夕晚餐', p: 'nishiki', on: '2/5（五）18:00，兩位', day: 4 },
     { id: 'tour', g: '現在就訂', n: 'Klook 一日團：伊根、天橋立、美山點燈', p: 'meet', on: '2/3（三）09:20 集合，兩位', day: 2,
-      how: ['打開商品頁，日期選 2 月 3 日。', '方案選「美山雪燈廊點燈一日遊（含纜車和船票 及年糕製作體驗）」。頁面上有六個很像的方案，不要選錯。', '人數 2，付款後馬上確認。', '特殊需求欄可以用中文寫「一位對蝦蟹過敏」。', '憑證存進手機。'],
-      price: '一個人 NT$2,753，兩個人 NT$5,506。含船票、天橋立纜車、美山點燈入場、麻糬和紅豆湯，不含午餐。', cancel: '活動 48 小時前取消，全額退。最保險是 1/31 前決定。',
-      note: ['1 個人就出團，沒下雪也會去。', '天氣太差，主辦可能整團取消並全額退；只有一部分活動停辦就不退。', '訂了以後，行程順序還是可能因為船班調整。'],
-      links: [['Klook 商品頁', URL_.klook]],
+      how: ['兩團選一團，按「去 Klook 訂」。', '日期選 2027 年 2 月 3 日。', '方案照上面寫的選，人數選 2。', '有備註欄就寫「一位對蝦蟹過敏」。', '付款後把憑證存進手機，再傳給另一個人。'],
+      cancel: 'A 團 24 小時前、B 團 48 小時前取消，全額退。',
+      note: ['訂之前先互相說一聲，免得訂兩次。', '兩團都是 1 個人就出團，沒下雪也會去。', '同一頁也有白天團，看不到點燈，不要選錯。', '集合地點以出發前一晚寄來的信為準，也看一下垃圾信件匣。', '遲到不等人，也不退款。'],
+      links: [],
       alt: ['停團那天改走北野天滿宮和奈良。', [['看備案', '#day-2']]] },
     { id: 'ito', g: '現在就訂', n: 'Ito Okashi 早午餐', p: 'ito', on: '2/5（五）11:00，兩位', day: 4,
       how: ['TableCheck 線上訂位，選 2/5、11:00、2 位。沒有電話訂位。', '備註欄貼下面的日文。', '訂好後把確認信截圖。'], say: ['book'],
@@ -1512,8 +1535,15 @@ a.tag.bk:hover { background: var(--lantern); color: var(--on-d); }
       note: ['離場後不能再進場。', '暖桌先訂到，再買這張票。'],
       links: [['官網購票', URL_.harukasTicket]] }
   ];
+  /* 2/3 一日團兩團選一團。價格 2026/12/29 查，日期選 2027/2/3 */
+  const tours = [
+    { k: 'A', pick: '比較推薦', price: 'NT$2,258', two: 'NT$4,516', why: '比較便宜，天橋立待得久。評價很多是今年 1 月點燈時寫的。',
+      rows: [['方案選', '大阪上下車'], ['含', '船票、天橋立纜車。不含午餐'], ['停留', '伊根 40 分、天橋立 1 小時 50 分、美山 1 小時 30 分'], ['集合', '09:30 道頓堀，蟹道樂東店'], ['回來', '約 20:30，同一個地方'], ['評價', '4.8 分，121 則'], ['缺點', '有人覺得行程趕，也有人遇到約 100 人的大團']], url: URL_.tourA },
+    { k: 'B', price: 'NT$2,742', two: 'NT$5,484', why: '貴一點，多了搗麻糬和紅豆湯，伊根待得久。',
+      rows: [['方案選', '美山雪燈廊點燈一日遊（含纜車和船票 及年糕製作體驗）'], ['含', '船票、天橋立纜車、搗麻糬、紅豆湯。不含午餐'], ['停留', '伊根 1 小時、天橋立 1 小時 30 分、美山 1 小時 30 分'], ['集合', '09:30 日本橋站 2 號出口，大國藥妝店'], ['回來', '約 20:30，同一個地方'], ['評價', '4.9 分，82 則'], ['缺點', '同一頁有六個很像的方案，容易選錯']], url: URL_.tourB }
+  ];
   const walkin = [
-    ['南海 Rapi:t', '到關西機場站再買特急券，避免飛機誤點。'], ['金閣寺、清水寺、勝尾寺', '現場付參拜費就好，帶零錢。'],
+    ['南海 Rapi:t', '落地後再用手機買官網的電子票，一張 ¥1,410，飛機晚到也不怕。要有網路和信用卡。', ['南海官網買票', URL_.rapitTicket]], ['金閣寺、清水寺、勝尾寺', '現場付參拜費就好，帶零錢。'],
     ['藍瓶、Mel、AUN、EINS 等咖啡店', '都是現場排。'], ['MORISHITA、Kamojin、うまい屋、Kagawa-udon、大戶屋', '照行程的時間到，通常等得到；人多就換一間。'],
     ['勝尾寺直達巴士', '刷 ICOCA，不用先買票，不收現金。']
   ];
@@ -1709,7 +1739,7 @@ a.tag.bk:hover { background: var(--lantern); color: var(--on-d); }
   window.TRIP = {
     rate: 0.21, rateNote: '匯率用 0.21（2026/12/23 台銀現金賣出約 0.2084）',
     checked: '2026/12/28', defaultPlan: 'A',
-    places, days, variants, eve, say, photos, book, walkin, notes, snow, events, saved, prep, url: URL_, yahoo
+    places, days, variants, eve, say, photos, book, tours, walkin, notes, snow, events, saved, prep, url: URL_, yahoo
   };
 }
 </script>
@@ -1896,6 +1926,8 @@ window.GEO = {
   /* 除夕晚餐四選一 */
   const evePick = () => `<div class="eve" role="radiogroup" aria-label="除夕晚餐選哪一間">${T.eve.order.map(k => { const o = T.eve.opts[k]; return `<button type="button" role="radio" data-act="eve" data-v="${k}" aria-checked="${S.eve === k}"><span class="dot" aria-hidden="true"></span><span class="b"><span class="t"><b>${esc(o.n)}</b>${o.pick ? `<span class="tag ${k === 'A' ? 'must' : 'plan'}">${o.pick}</span>` : ''}<span class="yen">${yen(o.yen)}</span></span><span class="w">${esc(o.why)}</span><span class="f"><i>牛</i>${esc(o.beef)}</span><span class="f"><i>蝦蟹</i>${esc(o.crab)}</span></span></button>`; }).join('')}</div>`;
   const dishHTML = o => (o.dishes ? `<details class="dish"><summary>${esc(o.n)}的菜色</summary><ol>${o.dishes.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="fine">${esc(o.from)}${o.src ? ` <span class="src">${ext(o.src[0], o.src[1])}</span>` : ''}</p></details>` : `<p class="fine dishno">完整菜色沒有查到。<span class="src">${ext(o.src[0], o.src[1])}</span></p>`);
+  /* 2/3 一日團二選一 */
+  const tourCards = () => `<div class="tours">${T.tours.map(o => `<section class="tour" aria-label="${o.k} 團"><div class="t"><b>${o.k} 團</b>${o.pick ? `<span class="tag must">${o.pick}</span>` : ''}<span class="yen">一個人 ${o.price}</span></div><p class="w">${esc(o.why)}</p><dl>${o.rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl><a class="tgo" href="${o.url}" target="_blank" rel="noopener">去 Klook 訂 ${o.k} 團</a><p class="fine">兩個人 ${o.two}</p></section>`).join('')}</div><p class="fine tnote">兩團 2/3 都還能訂，都看得到美山點燈。價格 2026/12/29 查，以 Klook 為準。</p>`;
   /* 可以複製的日文 */
   const sayHTML = ids => ids.map(id => { const x = T.say[id]; return `<div class="say"><h4>${esc(x.h)}</h4><p lang="ja">${esc(x.ja)}</p><p class="zh">${esc(x.zh)}</p><button type="button" class="btn" data-act="say" data-v="${id}">複製日文</button></div>`; }).join('');
 
@@ -1903,9 +1935,9 @@ window.GEO = {
     `<a href="#day-${d.id}" style="--d:var(--d${d.id})"${S.day === d.id ? ' aria-current="true"' : ''}><span class="w">${d.wd}</span><span class="n">${d.date.split('/')[1]}</span><span class="f">${d.id === today ? '今天' : d.tag}</span></a>`).join('')}</div>`;
 
   function stopHTML(s, d) {
-    const links = (s.links && s.links[0][1] === '@' ? s.links.map(l => l[1] === '@' ? [l[0], gmap(s.pl.ja)] : l) : [['Google 地圖', gmap(s.pl.ja)]].concat(s.links || (s.pl.url && !s.plain ? [['官網', s.pl.url]] : []))).concat(s.bk ? [['怎麼訂', '#book-' + s.bk]] : []);
+    const links = (s.links && s.links.some(l => l[1] === '@') ? s.links.map(l => l[1] === '@' ? [l[0], gmap(s.pl.ja)] : l) : [['Google 地圖', gmap(s.pl.ja)]].concat(s.links || (s.pl.url && !s.plain ? [['官網', s.pl.url]] : []))).concat(s.bk ? [['怎麼訂', '#book-' + s.bk]] : []);
     const badge = s.mark ? `<span class="no sq" aria-hidden="true">${s.mark}</span>` : s.no ? `<span class="no${s.ref ? ' ref' : ''}" aria-hidden="true">${s.no}</span>` : '';
-    const ja = !s.plain && s.pl.ja !== s.name ? `<span lang="ja">${esc(s.pl.ja)}</span>` : '';
+    const ja = !s.plain && !s.noja && s.pl.ja !== s.name ? `<span lang="ja">${esc(s.pl.ja)}</span>` : '';
     const tags = (s.plain || (s.bk === 'eve' && isDone('eve')) ? '' : `<span class="tag ${s.st}">${TAG[s.st]}</span>`) + (s.bk ? (isDone(s.bk) ? '<span class="tag ok">訂好了</span>' : `<a class="tag bk" href="#book-${s.bk}">要先訂</a>`) : '') + (s.must ? '<span class="tag must">重點</span>' : '');
     return `<li class="stop${s.plain ? ' plain' : ''}${S.on === s.i ? ' on' : ''}" id="s-${s.i}"><span class="tm">${s.t}</span><span class="ax">${badge}</span><div class="st">
 <div class="hd">${s.noPin ? `<span class="name">${esc(s.name)}</span>` : `<button type="button" class="name" data-act="pin" data-v="${s.i}">${esc(s.name)}</button>`}${s.yen ? `<span class="yen">${s.est ? '估 ' : ''}${yen(s.yen)}</span>` : ''}</div>
@@ -1939,7 +1971,7 @@ ${pick}<div class="dayhead"><div class="when"><span>${d.date}（${d.wd}）${d.ta
 ${d.blank ? '' : `<dl class="facts"><div><dt>${d.outL || '出門'}</dt><dd>${d.out}</dd></div><div><dt>${d.backL || '回飯店'}</dt><dd>${d.back}</dd></div><div><dt>走路</dt><dd>${esc(d.walk)}</dd></div><div><dt>每人約</dt><dd>${yen(c.sum)}</dd></div></dl>`}</div>
 <p class="note">${esc(d.note)}</p>
 ${bks.length ? `<section class="todo"><h3>這天要先處理</h3><ul>${bks.map(b => `<li${isDone(b.id) ? ' class="ok"' : ''}><a href="#book-${b.id}">${esc(b.n)}</a><span>${isDone(b.id) ? (b.chk ? '核對好了' : '訂好了') : esc(b.g)}</span></li>`).join('')}</ul></section>` : ''}
-<ol class="tl">${d.items.map((it, i) => (d.eve && i === d.items.length - T.eve.opts[S.eve].items.length ? `<li class="evestep"><h3>晚餐選一間</h3>${evePick()}</li>` : '') + (isStop(it) ? stopHTML(stops.find(s => s.i === i), d) : legHTML(it, d))).join('')}</ol>
+${d.id === 2 && S.plan === 'A' ? `<section class="tourpick"><h3>一日團，兩團選一團</h3>${tourCards()}</section>` : ''}<ol class="tl">${d.items.map((it, i) => (d.eve && i === d.items.length - T.eve.opts[S.eve].items.length ? `<li class="evestep"><h3>晚餐選一間</h3>${evePick()}</li>` : '') + (isStop(it) ? stopHTML(stops.find(s => s.i === i), d) : legHTML(it, d))).join('')}</ol>
 <section class="sec tips"><h2>注意事項</h2><ul class="dots">${d.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
 <ul class="legend" aria-label="標籤說明">${Object.keys(TAG).map(k => `<li><span class="tag ${k}">${TAG[k]}</span></li>`).join('')}<li>空心數字是順路參考</li></ul></div>`;
   }
@@ -1989,11 +2021,11 @@ ${budgetHTML()}
 ${gs.map(g => `<section class="sec bks"><h2>${g}</h2>${T.book.filter(b => b.g === g).map(b0 => { k++; const b = fullBook(b0), ev = b.id === 'eve'; return `<article class="bk${S.on === 'b' + b.id ? ' on' : ''}${isDone(b.id) ? ' done' : ''}" id="b-${b.id}">
 <div class="hd"><span class="k" aria-hidden="true">${k}</span><h3><button type="button" class="name" data-act="pin" data-v="b${b.id}">${esc(b.n)}</button></h3></div>
 <p class="on2">${esc(b.on)}　<a href="#day-${b.day}">看 ${T.days[b.day - 1].date}</a></p>
-${ev ? `<p class="evehint">先放四個選項，都還沒訂。點一間，下面的訂法會跟著換。</p>${evePick()}` : ''}<h4>${ev ? '怎麼訂：' + esc(T.eve.opts[S.eve].n) : b.chk ? '怎麼核對' : '怎麼訂'}</h4><ol class="how2">${b.how.map(x => `<li>${tel(x)}</li>`).join('')}</ol>${bkLinks(b.links)}
+${ev ? `<p class="evehint">先放四個選項，都還沒訂。點一間，下面的訂法會跟著換。</p>${evePick()}` : b.id === 'tour' ? tourCards() : ''}<h4>${ev ? '怎麼訂：' + esc(T.eve.opts[S.eve].n) : b.chk ? '怎麼核對' : '怎麼訂'}</h4><ol class="how2">${b.how.map(x => `<li>${tel(x)}</li>`).join('')}</ol>${bkLinks(b.links)}
 <dl>${b.price ? `<div><dt>價格</dt><dd>${esc(b.price)}</dd></div>` : ''}${b.cancel ? `<div><dt>取消</dt><dd>${tel(b.cancel)}</dd></div>` : ''}<div><dt>注意</dt><dd><ul>${b.note.map(x => `<li>${tel(x)}</li>`).join('')}</ul></dd></div>${b.unk ? `<div class="unk"><dt>沒查到</dt><dd>${esc(b.unk)}</dd></div>` : ''}${b.alt ? `<div><dt>備案</dt><dd>${tel(b.alt[0])}${bkLinks(b.alt[1])}</dd></div>` : ''}</dl>
 ${b.say ? `<details class="says"><summary>要用的日文${b.say.length > 1 ? `，${b.say.length} 段` : ''}</summary>${sayHTML(b.say)}</details>` : ''}${ev ? dishHTML(T.eve.opts[S.eve]) : ''}
 <label class="okd"><input type="checkbox" data-act="booked" data-v="${b.id}"${isDone(b.id) ? ' checked' : ''}><span>${b.chk ? '核對好了' : '訂好了'}</span></label></article>`; }).join('')}</section>`).join('')}
-<section class="sec"><h2>不用先訂的</h2><ul class="pairs">${T.walkin.map(x => `<li><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></li>`).join('')}</ul></section></div>`;
+<section class="sec"><h2>不用先訂的</h2><ul class="pairs">${T.walkin.map(x => `<li><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>${x[2] ? bkLinks([x[2]]) : ''}</li>`).join('')}</ul></section></div>`;
   }
 
   /* 注意事項頁 */
@@ -2028,7 +2060,8 @@ ${b.say ? `<details class="says"><summary>要用的日文${b.say.length > 1 ? `�
         T.eve.order.forEach(k => { const x = T.eve.opts[k]; o.push(`【${k}】${x.n}${x.pick ? '（' + x.pick + '）' : ''}`, '・' + x.why, '・價格：' + x.price, '・牛：' + x.beef, '・蝦蟹：' + x.crab, '・怎麼訂：' + x.how.join('')); x.links.concat(x.src ? [x.src] : []).forEach(l => o.push(`・${l[0]}：${l[1]}`)); });
         return;
       }
-      const b = b0; o.push(`${i + 1}. ${b.n}，${b.on}（${b.g}）`); b.how.forEach(x => o.push('・' + x)); if (b.price) o.push('・價格：' + b.price); if (b.cancel) o.push('・取消：' + b.cancel); b.links.forEach(l => o.push(`・${l[0]}：${l[1]}`)); });
+      const b = b0; o.push(`${i + 1}. ${b.n}，${b.on}（${b.g}）`); b.how.forEach(x => o.push('・' + x)); if (b.price) o.push('・價格：' + b.price); if (b.cancel) o.push('・取消：' + b.cancel); b.links.forEach(l => o.push(`・${l[0]}：${l[1]}`));
+      if (b.id === 'tour') T.tours.forEach(x => { o.push(`【${x.k} 團${x.pick ? '，' + x.pick : ''}】一個人 ${x.price}`, '・' + x.why); x.rows.forEach(r => o.push(`・${r[0]}：${r[1]}`)); o.push('・去 Klook 訂：' + x.url); }); });
     o.push(''); T.notes.forEach(g => { o.push(`【${g.h}】`); g.items.forEach(x => o.push('・' + x[0])); (g.say || []).forEach(k => o.push(T.say[k].h + '：', T.say[k].ja)); });
     return o.join('\n');
   }
